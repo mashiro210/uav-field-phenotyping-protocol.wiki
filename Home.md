@@ -14,7 +14,7 @@ Among various marker types, **Agisoft Metashape-compatible Coded Markers** are t
 ### Coordinate Correction
 Beyond improving reconstruction accuracy, GCPs are vital for ensuring the reliability of the geographic coordinate information embedded in deliverables like GeoTIFFs.
 
-In phenotyping workflows, it is standard practice to use Open Source Software (OSS) such as [**EasyIDP**](https://github.com/UTokyo-FieldPhenomics-Lab/EasyIDP) to crop plot-level data from orthomosaics, DSMs, and point clouds using **Shapefiles**. In this context, a coordinate shift of even a few centimeters can result in fatal errors in data extraction, making high-precision alignment a strict requirement.
+In phenotyping workflows, it is standard practice to use Open Source Software (OSS) such as [**EasyIDP**](https://github.com/UTokyo-FieldPhenomics-Lab/EasyIDP) to crop plot-level data from orthomosaics, DSMs, and point clouds using **Shapefiles** [1](https://easyidp.readthedocs.io/en/latest/jupyter/crop_outputs.html). In this context, a coordinate shift of even a few centimeters can result in fatal errors in data extraction, making high-precision alignment a strict requirement.
 
 ---
 
