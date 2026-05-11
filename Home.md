@@ -27,7 +27,7 @@ While the adoption of RTK-equipped drones has drastically improved positioning a
 To mitigate these daily variations, the following operations are recommended:
 
 #### A. Standard Operation (Using GNSS Rovers)
-Measure the center coordinates of the GCPs in advance using an RTK-precision GNSS rover (e.g., **DJI DRTK-3**, **Drogger**, **FJD Trion V10 series**). By using these surveyed values as a reference (**Ground Truth**) during SfM processing, you can maintain stable absolute coordinates across different dates.
+Measure the center coordinates of the GCPs in advance using an RTK-precision GNSS rover (e.g., [**DJI DRTK-3**](https://enterprise.dji.com/d-rtk-3), [**Drogger**](https://www.bizstation.jp/en/drogger/), [**FJD Trion V10 series**](https://www.fjdtrion.com/jp/product/fjd-trion-v10i-rtk-system)). By using these surveyed values as a reference (**Ground Truth**) during SfM processing, you can maintain stable absolute coordinates across different dates.
 
 #### B. Special Operation (Signal-Blocked Environments like Forests)
 In environments where RTK signals are unstable (e.g., under forest canopies), fix the GCPs to the ground for the duration of the observation period. Define the coordinates estimated from the first sensing's orthomosaic as the **"Reference Coordinates."** By applying these reference values to all subsequent datasets, you can strictly align the relative positions across a multi-temporal time series.
@@ -134,7 +134,7 @@ PPK is not sensor-specific; it is a fundamental method to ensure the highest pos
 *   **Independence from Real-Time Links:** 
     Standard RTK requires a constant data link (NTRIP or Radio). If the link drops for even a few seconds due to terrain or distance, precision is lost. PPK eliminates this risk by processing raw GNSS logs offline, making it ideal for environments with unstable communication.
 *   **Bi-directional Trajectory Processing:** 
-    Real-time RTK only calculates positions "forward" in time. PPK software (like DJI Terra) processes the data both "forward" and "backward." This significantly increases the "FIX" rate, even in sections where the real-time signal was weak or in "Float" status.
+    Real-time RTK only calculates positions "forward" in time. PPK software (like [DJI Terra](https://enterprise.dji.com/dji-terra)) processes the data both "forward" and "backward." This significantly increases the "FIX" rate, even in sections where the real-time signal was weak or in "Float" status.
 *   **Consistent Multi-Temporal Baseline:** 
     For phenomics research requiring time-series analysis, PPK provides a stable coordinate system that is not affected by fluctuating network latencies on different sensing dates.
 
