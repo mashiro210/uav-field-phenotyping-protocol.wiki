@@ -109,7 +109,7 @@ This section outlines the strategy for managing flight missions and spatial data
 
 ## 1. Challenges of Traditional GIS for Operational Management
 
-While open-source GIS software like **QGIS** is powerful for spatial analysis, it often presents significant hurdles when used strictly for "operational management" and "field coordination":
+While open-source GIS software like [**QGIS**](https://qgis.org) is powerful for spatial analysis, it often presents significant hurdles when used strictly for "operational management" and "field coordination":
 
 *   **Lack of Cloud-Native Sync:** Desktop GIS software is generally file-based and lacks seamless, real-time synchronization between office PCs, drone controllers, and mobile devices.
 *   **High Learning Curve:** The complexity of professional GIS tools can create a barrier for team members, leading to inconsistent data updates.
