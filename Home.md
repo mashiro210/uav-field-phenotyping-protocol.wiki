@@ -219,7 +219,7 @@ To ensure compatibility with **DJI Pilot 2**, the DEM must strictly adhere to th
 ## 1. Overview and Limitations of Existing Tools
 In addition to standard mapping missions, DJI drones support **Waypoint flights**, allowing for targeted image or video capture at arbitrary locations. 
 
-Typically, these missions are created using the DJI Pilot 2 app or third-party software (e.g., [DroneRoute](https://github.com/fcsonline/droneroute), [DJI-Mapper](https://github.com/YarosMallorca/DJI-Mapper), [Litchi Hub](https://hub.flylitchi.com)) and exported as KMZ files. However, because these tools rely on GUI pointer operations on a map, precise coordinate control and bulk waypoint generation are difficult. While Python libraries like [`djikmz`](https://github.com/zhzyx/djikmz) exist, they are still in development and lack full usability.
+Typically, these missions are created using the DJI Pilot 2 app or third-party software (e.g., [DroneRoute](https://github.com/fcsonline/droneroute), [DJI-Mapper](https://github.com/YarosMallorca/DJI-Mapper), [Litchi Hub](https://hub.flylitchi.com)) and exported as KMZ files. However, because these tools rely on GUI pointer operations on a map, precise coordinate control and bulk waypoint generation are difficult. While Python libraries like [djikmz](https://github.com/zhzyx/djikmz) exist, they are still in development and lack full usability.
 
 ## 2. Internal Structure of DJI KMZ Files
 If you export a flight plan from DJI Pilot 2 as a `.kmz` file and extract it, you will find two critical text-based files located inside the `wpmz` directory:
@@ -227,7 +227,7 @@ If you export a flight plan from DJI Pilot 2 as a `.kmz` file and extract it, yo
 1.  **`template.kml`**: Defines the broad overview of the flight plan.
 2.  **`wayline.wpml`**: Defines the exact coordinates for each waypoint, aircraft behavior, and fine-grained payload (camera/gimbal) controls.
 
-*Note: For detailed explanations of the tags and elements contained within these files, refer to the "Common Elements" tab in the official DJI API documentation.*
+*Note: For detailed explanations of the tags and elements contained within these files, refer to the "Common Elements" tab in the [official DJI API documentation](https://developer.dji.com/doc/cloud-api-tutorial/en/api-reference/dji-wpml/overview.html).*
 
 ## 3. LLM-Driven Script Generation
 Because DJI's mission and API documentation is entirely text-based, using Large Language Models (LLMs) to generate mission scripts is a highly effective approach.
@@ -238,7 +238,7 @@ Using Google Colab (which features built-in integration with Gemini) is highly e
 ## 4. Bypassing Terrain Follow Limits & Coordinate Systems (CRITICAL)
 The greatest advantage of generating custom KMZ files is bypassing the UI restrictions of DJI Pilot 2. While the app enforces a minimum altitude of 25m (Above Ground Level) for Terrain Follow missions, calculating the absolute altitude directly from a DEM allows you to create **ultra-low-altitude Terrain Follow flights (under 25m)**.
 
-When implementing this via Python (using libraries like `pyproj`), you **must strictly adhere to the following coordinate system rules**, otherwise the mission will fail to load:
+When implementing this via Python (using libraries like [pyproj](https://github.com/pyproj4/pyproj)), you **must strictly adhere to the following coordinate system rules**, otherwise the mission will fail to load:
 
 *   **XY Coordinates:** Must always be **WGS84 (EPSG: 4326)**.
 *   **Z Coordinates (Altitude):**
