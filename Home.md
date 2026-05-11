@@ -219,7 +219,7 @@ To ensure compatibility with **DJI Pilot 2**, the DEM must strictly adhere to th
 ## 1. Overview and Limitations of Existing Tools
 In addition to standard mapping missions, DJI drones support **Waypoint flights**, allowing for targeted image or video capture at arbitrary locations. 
 
-Typically, these missions are created using the DJI Pilot 2 app or third-party software (e.g., DroneRoute, DJI Mapper, Litchi Hub) and exported as KMZ files. However, because these tools rely on GUI pointer operations on a map, precise coordinate control and bulk waypoint generation are difficult. While Python libraries like `djikmz` exist, they are still in development and lack full usability.
+Typically, these missions are created using the DJI Pilot 2 app or third-party software (e.g., [DroneRoute](https://github.com/fcsonline/droneroute), [DJI-Mapper](https://github.com/YarosMallorca/DJI-Mapper), [Litchi Hub](https://hub.flylitchi.com)) and exported as KMZ files. However, because these tools rely on GUI pointer operations on a map, precise coordinate control and bulk waypoint generation are difficult. While Python libraries like [`djikmz`](https://github.com/zhzyx/djikmz) exist, they are still in development and lack full usability.
 
 ## 2. Internal Structure of DJI KMZ Files
 If you export a flight plan from DJI Pilot 2 as a `.kmz` file and extract it, you will find two critical text-based files located inside the `wpmz` directory:
