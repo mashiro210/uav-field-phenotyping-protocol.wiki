@@ -214,6 +214,47 @@ To ensure compatibility with **DJI Pilot 2**, the DEM must strictly adhere to th
 *   **Buffer for Oblique Imagery:** When performing **Oblique Photography**, the drone's flight path often extends beyond the boundaries of the **Region of Interest (ROI)** to capture angles. Therefore, it is essential to acquire terrain data for a buffer zone significantly wider than the actual ROI.
 *   **Initial Verification:** Always verify the imported terrain map on the controller's 3D preview to ensure the flight path correctly follows the elevation before starting the mission.
 
+# Arbitrary Waypoint Missions and LLM-Assisted Generation
+
+## 1. Overview and Limitations of Existing Tools
+In addition to standard mapping missions, DJI drones support **Waypoint flights**, allowing for targeted image or video capture at arbitrary locations. 
+
+Typically, these missions are created using the DJI Pilot 2 app or third-party software (e.g., DroneRoute, DJI Mapper, Litchi Hub) and exported as KMZ files. However, because these tools rely on GUI pointer operations on a map, precise coordinate control and bulk waypoint generation are difficult. While Python libraries like `djikmz` exist, they are still in development and lack full usability.
+
+## 2. Internal Structure of DJI KMZ Files
+If you export a flight plan from DJI Pilot 2 as a `.kmz` file and extract it, you will find two critical text-based files located inside the `wpmz` directory:
+
+1.  **`template.kml`**: Defines the broad overview of the flight plan.
+2.  **`wayline.wpml`**: Defines the exact coordinates for each waypoint, aircraft behavior, and fine-grained payload (camera/gimbal) controls.
+
+*Note: For detailed explanations of the tags and elements contained within these files, refer to the "Common Elements" tab in the official DJI API documentation.*
+
+## 3. LLM-Driven Script Generation
+Because DJI's mission and API documentation is entirely text-based, using Large Language Models (LLMs) to generate mission scripts is a highly effective approach.
+
+**Recommended Workflow:** 
+Using Google Colab (which features built-in integration with Gemini) is highly efficient. By feeding the DJI XML specifications to the LLM as a prompt, you can interactively guide it to write Python scripts that read coordinates from GIS software (like Shapefiles) and automatically construct the necessary WPML files.
+
+## 4. Bypassing Terrain Follow Limits & Coordinate Systems (CRITICAL)
+The greatest advantage of generating custom KMZ files is bypassing the UI restrictions of DJI Pilot 2. While the app enforces a minimum altitude of 25m (Above Ground Level) for Terrain Follow missions, calculating the absolute altitude directly from a DEM allows you to create **ultra-low-altitude Terrain Follow flights (under 25m)**.
+
+When implementing this via Python (using libraries like `pyproj`), you **must strictly adhere to the following coordinate system rules**, otherwise the mission will fail to load:
+
+*   **XY Coordinates:** Must always be **WGS84 (EPSG: 4326)**.
+*   **Z Coordinates (Altitude):**
+    *   In `template.kml`: Must use **EGM96** (Orthometric height).
+    *   In `wayline.wpml`: Must use **WGS84 Ellipsoidal height**.
+
+## 5. Mandatory Failsafe Configuration (Avoiding Safety Locks)
+When running a custom KMZ mission in DJI Pilot 2, you **MUST** set the **"Signal Lost Action"** in the `wayline.wpml` file to **"Return to Home (RTH)"**. 
+
+If this parameter is omitted or set to "Hover", the system will trigger a safety lock, and **the mission execution will be blocked**. Because ultra-low-altitude terrain following carries a high risk of radio signal loss, always explicitly instruct your LLM to include this failsafe setting in the script.
+
+## 6. Repository Contents
+This repository provides a working example of a custom KMZ mission featuring a **3m AGL Terrain Follow arbitrary waypoint flight**, alongside the Python source code used to generate it.
+
+---
+
 # Flight Plan Management and Cloud Integration
 
 This section outlines the strategy for managing flight missions and spatial data using cloud-native tools, prioritizing accessibility and field mobility over traditional desktop GIS environments.
