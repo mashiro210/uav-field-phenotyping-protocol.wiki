@@ -240,7 +240,7 @@ The greatest advantage of generating custom KMZ files is bypassing the UI restri
 
 When implementing this via Python (using libraries like [pyproj](https://github.com/pyproj4/pyproj)), you **must strictly adhere to the following coordinate system rules**, otherwise the mission will fail to load:
 
-*   **XY Coordinates:** Must always be **WGS84 (EPSG: 4326)**.
+*   **XY Coordinates:** Must always be [**WGS84 (EPSG: 4326)**](https://epsg.io/4326).
 *   **Z Coordinates (Altitude):**
     *   In `template.kml`: Must use **EGM96** (Orthometric height).
     *   In `wayline.wpml`: Must use **WGS84 Ellipsoidal height**.
