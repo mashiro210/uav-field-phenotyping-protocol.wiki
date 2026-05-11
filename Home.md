@@ -48,6 +48,80 @@ In forests, the canopy often obscures the ground, severely limiting potential pl
 *   **Reconnaissance:** Physical site reconnaissance (locating **"sky windows"**) is essential to confirm which spots are actually visible from above.
 *   **Visibility Enhancement:** At high flight altitudes common in forest sensing, Metashape’s automatic detection may fail to recognize coded markers. In such cases, **affixing patterns of high-visibility reflective tape** (red, yellow, etc.) to the markers can drastically improve visibility, making manual identification much faster and more accurate.
 
+# Advanced RTK Strategy: D-RTK 3 + Network RTK Hybrid Operation
+
+This section describes a "Hybrid" RTK configuration that combines the stability of a local base station with the absolute accuracy of Network RTK (NTRIP), specifically using the **DJI D-RTK 3**.
+
+---
+
+## 1. Background: Issues with Standard Network RTK
+In standard Network RTK (NTRIP/VRS) setups, the correction data flow is typically: `NTRIP Source → Remote Controller (RC) → Aircraft`. This configuration often suffers from an unstable "FIX" status due to:
+
+*   **Communication Instability:** LTE signals are often weak in forests or valleys, and tethering/hotspot connections to the RC can be easily interrupted.
+*   **Packet Latency:** Delays in the cellular network can increase the age of differential data, leading to a loss of FIX.
+*   **Long Baselines:** If the Virtual Reference Station (VRS) or physical CORS is too far from the site, positioning quality degrades.
+
+---
+
+## 2. The Hybrid Solution
+By using the **D-RTK 3** as a local base station while simultaneously correcting the base station's own coordinates via Network RTK, we establish a robust and high-precision environment.
+
+### Data Flow Logic
+1.  **NTRIP Injection:** The D-RTK 3 receives NTRIP corrections (e.g., from Jenoba or local CORS) to fix its own absolute position to centimeter-level accuracy.
+2.  **Local Broadcast:** The D-RTK 3 then broadcasts these corrected coordinates to the UAV via DJI’s proprietary local data link.
+
+**Workflow:** `Network RTK (CORS) → D-RTK 3 (Base) → Local RTK Link → UAV (Rover)`
+
+---
+
+## 3. Advantages of Hybrid Operation
+
+### A. Superior FIX Stability (Short Baseline)
+The aircraft operates in a **short baseline RTK** mode relative to a local base station (usually within hundreds of meters). This results in:
+*   Higher FIX rates and faster recovery from "Float" status.
+*   Minimal impact from LTE network latency once the base station is fixed.
+
+### B. Resilience to LTE Signal Drops
+In this setup, only the base station requires an active LTE connection. The aircraft no longer relies on the RC's internet connection for real-time corrections, making it far more reliable for long-range missions or low-altitude flights where signal blockage is common.
+
+### C. Maintenance of Absolute Accuracy
+Unlike a standalone base station that relies on "Averaging" (which can have meter-level errors), the Hybrid setup ensures that the **Base Station's coordinates** are fixed to cm-level absolute accuracy via NTRIP. This ensures the entire dataset is correctly georeferenced without post-processing.
+
+---
+
+## 4. Hardware Evolution: D-RTK 2 vs. D-RTK 3
+
+| Feature | D-RTK 2 | D-RTK 3 |
+| :--- | :--- | :--- |
+| **Primary Role** | RTK Signal Transmitter | Intelligent GNSS Station |
+| **Coordinate Acquisition** | Manual entry or basic Averaging | Supports **Network RTK**, PPP, and Rover Mode |
+| **Intelligence** | Low (Acts as a dumb relay) | High (Can self-correct its absolute position) |
+
+---
+
+## 5. Operational Workflow in DJI Pilot 2
+
+1.  **Deployment:** Place the D-RTK 3 in an area with a clear view of the sky (minimal multipath) and ideally at a high elevation.
+2.  **Base Station Setup:** In the DJI Pilot 2 RTK settings, select the D-RTK 3 and configure the coordinate acquisition method.
+3.  **Configure Network RTK:** Input the NTRIP credentials (Host, Port, Mountpoint, ID/PW) into the base station settings.
+4.  **D-RTK 3 Self-Fix:** Wait for the D-RTK 3 status to reach **FIX**. At this point, the base station is at a cm-level absolute position.
+5.  **Mission Execution:** The aircraft will now receive local RTK corrections based on the base station's high-precision absolute coordinates.
+
+---
+
+## 6. Practical Use Cases
+
+*   **Recommended for:** 
+    *   Forestry and mountainous sensing where LTE is unstable.
+    *   Missions where a consistent FIX is critical (e.g., M350 RTK, Mavic 3 Enterprise).
+    *   Long-duration projects requiring time-series consistency.
+*   **Not suitable for:** 
+    *   Areas with zero LTE coverage (requires standalone/manual coordinate entry).
+    *   Environments with severe satellite sky-blockage.
+    *   Millimeter-level legal cadastral surveys.
+
+---
+
 # Terrain Following in Rugged Environments
 
 This section describes the necessity and implementation of **Terrain Following** (Terrain Awareness) for high-precision UAV remote sensing in hilly and mountainous regions.
