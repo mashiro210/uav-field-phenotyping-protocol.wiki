@@ -27,7 +27,7 @@ While the adoption of RTK-equipped drones has drastically improved positioning a
 To mitigate these daily variations, the following operations are recommended:
 
 #### A. Standard Operation (Using GNSS Rovers)
-Measure the center coordinates of the GCPs in advance using an RTK-precision GNSS rover (e.g., **Drogger**, **FJD Trion V10 series**). By using these surveyed values as a reference (**Ground Truth**) during SfM processing, you can maintain stable absolute coordinates across different dates.
+Measure the center coordinates of the GCPs in advance using an RTK-precision GNSS rover (e.g., **DJI DRTK-3**, **Drogger**, **FJD Trion V10 series**). By using these surveyed values as a reference (**Ground Truth**) during SfM processing, you can maintain stable absolute coordinates across different dates.
 
 #### B. Special Operation (Signal-Blocked Environments like Forests)
 In environments where RTK signals are unstable (e.g., under forest canopies), fix the GCPs to the ground for the duration of the observation period. Define the coordinates estimated from the first sensing's orthomosaic as the **"Reference Coordinates."** By applying these reference values to all subsequent datasets, you can strictly align the relative positions across a multi-temporal time series.
