@@ -122,6 +122,45 @@ Unlike a standalone base station that relies on "Averaging" (which can have mete
 
 ---
 
+# Data Integrity through PPK (Post-Processed Kinematic)
+
+While Real-Time Kinematic (RTK) is the primary method for field efficiency, Post-Processed Kinematic (PPK) provides the ultimate baseline for data integrity across all types of UAV-based remote sensing—whether using RGB, Multispectral, or LiDAR sensors.
+
+---
+
+## 1. Universal Advantages for All Sensors
+PPK is not sensor-specific; it is a fundamental method to ensure the highest possible precision for the aircraft's trajectory, which directly translates to the quality of the final data product.
+
+*   **Independence from Real-Time Links:** 
+    Standard RTK requires a constant data link (NTRIP or Radio). If the link drops for even a few seconds due to terrain or distance, precision is lost. PPK eliminates this risk by processing raw GNSS logs offline, making it ideal for environments with unstable communication.
+*   **Bi-directional Trajectory Processing:** 
+    Real-time RTK only calculates positions "forward" in time. PPK software (like DJI Terra) processes the data both "forward" and "backward." This significantly increases the "FIX" rate, even in sections where the real-time signal was weak or in "Float" status.
+*   **Consistent Multi-Temporal Baseline:** 
+    For phenomics research requiring time-series analysis, PPK provides a stable coordinate system that is not affected by fluctuating network latencies on different sensing dates.
+
+---
+
+## 2. Benefits by Sensor Type
+
+### For RGB & Multispectral Imaging
+*   **Improved Image Alignment:** High-precision camera positions calculated via PPK lead to more stable "Feature Matching" during SfM processing, especially in areas with repetitive textures like forests or dense crop fields.
+*   **Reduced Dependence on GCPs:** While GCPs are still recommended for validation, PPK-corrected image metadata significantly reduces the risk of "bowl effects" or geometric warping in orthomosaics, even if some GCPs are obscured.
+
+### For LiDAR (L1/L2/L3)
+*   **Precision in Motion:** LiDAR points are reconstructed by merging laser pulses with the drone's position and IMU (orientation). PPK is critical here to ensure a smooth, artifact-free trajectory, preventing the "double-layering" of point clouds.
+*   **Artifact Removal:** PPK helps align individual flight strips seamlessly, ensuring that the point cloud represents the true structure of the vegetation or terrain.
+
+---
+
+## 3. Workflow Summary: The "Insurance Policy"
+In modern UAV workflows, the most robust approach is to **fly with RTK but verify with PPK.**
+
+1.  **Field Phase:** Conduct the mission using the "Hybrid RTK" setup (D-RTK 3 + NTRIP) to ensure immediate operational safety and terrain following.
+2.  **Recording Phase:** Simultaneously record GNSS raw data (RINEX) on the base station.
+3.  **Processing Phase:** Back at the office, import the base station logs into processing software (e.g., DJI Terra) to perform a final PPK trajectory optimization.
+
+---
+
 # Terrain Following in Rugged Environments
 
 This section describes the necessity and implementation of **Terrain Following** (Terrain Awareness) for high-precision UAV remote sensing in hilly and mountainous regions.
