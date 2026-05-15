@@ -94,7 +94,7 @@ This repository has evolved into a comprehensive Python-based suite for generati
 ### Supported Hardware
 The generated mission scripts are fully optimized and compatible with the following enterprise platforms:
 * **DJI Mavic 3 Multispectral (M3M)**
-* **DJI Matrice 300 / 350 / 400 RTK + Zenmuse P1**
+* **DJI Matrice 300 / 350 / 400 RTK + Zenmuse P1 (35 mm)**
 
 ### Available Mission Generation Templates
 Alongside the foundational Python source code, the repository provides working examples and generators for various flight patterns:
