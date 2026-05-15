@@ -6,7 +6,7 @@ Please refer to the specific sections below for detailed protocols:
 
 ## 🧭 1. Data Quality & Positioning
 The foundation of our sensing operations. How to ensure centimeter-level accuracy in the field.
-* [[Ground Control Points (GCPs) Protocol](Data-Quality-and-Positioning)]
+* [[Ground Control Points (GCPs) Protocol](/wiki/Data-Quality-and-Positioning)]
 * [Hybrid RTK Strategy (D-RTK 3 + NTRIP)](Data-Quality-and-Positioning#2-advanced-rtk-strategy)
 * [Data Integrity through PPK](Data-Quality-and-Positioning#3-data-integrity-through-ppk)
 
