@@ -24,4 +24,3 @@ Hardware and network setup for long-term, fully automated observation nodes in a
 * [Starlink + DJI Dock Integration & Power Systems](Off-Grid-Automation)
 
 ---
-*Note: Always verify the latest failsafe configurations before executing custom LLM-generated missions.*
