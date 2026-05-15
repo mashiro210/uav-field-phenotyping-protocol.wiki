@@ -87,7 +87,19 @@ When running a custom KMZ mission in DJI Pilot 2, you **MUST** set the **"Signal
 
 If this parameter is omitted or set to "Hover", the system will trigger a safety lock, and **the mission execution will be blocked**. Because ultra-low-altitude terrain following carries a high risk of radio signal loss, always explicitly instruct your LLM to include this failsafe setting in the script.
 
-## 6. Repository Contents
-This repository provides a working example of a custom KMZ mission featuring a **3m AGL Terrain Follow arbitrary waypoint flight**, alongside the Python source code used to generate it.
+## 6. Repository Contents and Mission Templates
 
+This repository has evolved into a comprehensive Python-based suite for generating advanced custom KMZ missions, tailored specifically for field phenomics and high-precision 3D reconstruction. 
+
+### Supported Hardware
+The generated mission scripts are fully optimized and compatible with the following enterprise platforms:
+* **DJI Mavic 3 Multispectral (M3M)**
+* **DJI Matrice 300 / 350 / 400 RTK + Zenmuse P1**
+
+### Available Mission Generation Templates
+Alongside the foundational Python source code, the repository provides working examples and generators for various flight patterns:
+* **Ultra-Low　POI One-Shot:** Targeted missions that navigate to predefined Points of Interest (POI), hover, and capture a single high-precision shot before moving to the next.
+* **Arbitrary Altitude Mapping:** Custom grid mapping missions that can be set to any specific altitude requirements.
+* **CCO (Cross Circle Oblique) & Dome CCO:** Automated cylindrical and dome-shaped flight paths focusing on specific targets (e.g., individual tree crowns or complex structures) for flawless 3D model reconstruction.
+* **Linear Interval Shooting:** Flight paths designed to follow specific transects or crop rows, capturing images at precise distance or time intervals.
 ---
