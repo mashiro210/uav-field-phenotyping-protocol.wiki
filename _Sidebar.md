@@ -1,8 +1,4 @@
-# Field Phenomics UAV Operational Protocols
-
-Welcome to the UAV remote sensing protocol wiki. This documentation outlines the standard operating procedures, advanced flight strategies, and hardware configurations required for high-precision field phenomics and forest monitoring.
-
-Please refer to the specific sections below for detailed protocols:
+## 🏠 [Welcome to the Wiki](Home)
 
 ## 🧭 1. Data Quality & Positioning
 The foundation of our sensing operations. How to ensure centimeter-level accuracy in the field.
