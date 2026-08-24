@@ -1,5 +1,3 @@
-# Thermal Image Processing
-
 This page introduces workflows for generating thermal orthomosaics from R-JPEG infrared images captured with DJI thermal cameras.
 
 Two workflows are presented: direct processing with DJI Terra, and processing with Agisoft Metashape after conversion using the DJI Thermal SDK.
