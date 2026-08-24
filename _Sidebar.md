@@ -19,4 +19,9 @@ How to organize, share, and access flight plans using cloud-native tools.
 Hardware and network setup for long-term, fully automated observation nodes in areas without infrastructure.
 * [Starlink + DJI Dock Integration & Power Systems](/mashiro210/uav-field-phenotyping-protocol/wiki/Off-Grid-Automation)
 
+## 🌡️ 5. Thermal Image Processing
+
+Workflows for generating thermal orthomosaics from DJI radiometric infrared imagery.
+
+* [[DJI Terra and Agisoft Metashape Workflows](app://-/Thermal-Image-Processing)](/mashiro210/uav-field-phenotyping-protocol/wiki/hermal-Image-Processing)
 ---
