@@ -23,5 +23,5 @@ Hardware and network setup for long-term, fully automated observation nodes in a
 
 Workflows for generating thermal orthomosaics from DJI radiometric infrared imagery.
 
-* [DJI Terra and Agisoft Metashape Workflows](/mashiro210/uav-field-phenotyping-protocol/wiki/hermal-Image-Processing)
+* [DJI Terra and Agisoft Metashape Workflows](/mashiro210/uav-field-phenotyping-protocol/wiki/Thermal-Image-Processing)
 ---
