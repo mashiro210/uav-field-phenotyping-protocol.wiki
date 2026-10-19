@@ -28,4 +28,12 @@ Hardware and network setup for long-term, fully automated observation nodes in a
 Workflows for generating thermal orthomosaics from DJI radiometric infrared imagery.
 
 * [Thermal Image Processing with DJI Terra and Agisoft Metashape](/mashiro210/uav-field-phenotyping-protocol/wiki/Thermal-Image-Processing)
+
+## License
+
+Unless otherwise noted, this Wiki is licensed under [Creative Commons
+Attribution 4.0 International (CC BY
+4.0)](/mashiro210/uav-field-phenotyping-protocol/wiki/License). Source code in
+the main repository is licensed separately under the MIT License. Third-party
+materials remain subject to their respective owners' terms.
 ---
